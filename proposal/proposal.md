@@ -130,38 +130,39 @@ Our Marathon Tracker project's goal is to address this difference by creating an
 
 ## 2. Goals and Objectives
 
-> Describe goals and objectives. Goals are general statements of what you are
-> trying to accomplish with the project or problems to solve. Objectives are
-> specific, measurable statements of what you want to complete to reach the
-> project goals. Most projects have 2-3 goals.
->
-> List the objectives for each goal. To write objectives, look at the goal
-> statement and list what you need to complete using action words like use
-> case names in order to meet the goal.
->
-> Note that the goals and objectives in a proposal will be an important
-> metric to evaluate whether or not you successfully finished your project
-> when you turn in your final project report.
+This project is to create an application which allows runners to track their locations live, be informed of predicted race times, and share posts for a live race. Next, we will allow spectators to view the race data through webpages created for each race. 
 
-Each **goal** is tracked as an **Epic** issue and each **objective** as a
-**User Story** issue in the team repository (see the setup guide's *Epics and user stories* section).
-**Every epic and user story in the repository is linked from this section** —
-CI gate G8 fails if one exists that this section does not link. That is what
-keeps the goals in this document and the work on the board from drifting
-apart.
+We plan on achieving this through our goals and objectives, which are the overarching main ideas of the application and the measurable end results that can be used to determine how close we were to delivering on our promises for this project. First, a goal is the overall idea we want this application to accomplish, an example being Live Runner Tracking. Next, we have objectives which serve as measurable and testable benchmarks that contribute to the goal we set. An example of this would be "Track position during live event using phone, updating the position every 5 seconds." If the previously mentioned objective is successfully tested, we can conclude that we have made progress in this project, and this method can be used to gauge how successful we will be in completing this project.
 
-Write each objective the way the guidance above asks — **an action word plus
-the measure that says it is done**, not a role-play sentence:
+The next thing to note is that each goal was created for solving a specific problem. Moreover, Live Runner Tracking was created to address P1, because live marathon races have different participants and span multiple miles. Knowing a runner's exact location would allow spectators invested in this runner's progress to become engaged in the race.
 
-- **Goal 1: Live Runner Tracking** [[epic:#4]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/4)
-  - Objective 1.1: Track position during live event using phone, updating the position every 5 seconds. [[story:#28]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/28)
-  - Objective 1.2: Display position of runner and route every 5 seconds. [[story:#29]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/29)
-- **Goal 2: Posts and Shareable Web Page** [[epic:#26]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/26)
-  - Objective 2.1: Allow runners to share posts into public web pages which will contain images and text uploaded by the user at each mile with a limit of 1 photo and 100 characters of text. [[story:#30]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/30)
-  - Objective 2.2: Display each post within 10 seconds of user upload. [[story:#31]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/31)
-- **Goal 3: Race Time Prediction** [[epic:#27]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/27)
-  - Objective 3.1: Determine runner's pace using past and current runs. Pace is shown every 10 seconds. [[story:#32]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/32)
-  - Objective 3.2: Predict the finish time of a race within a 5 percent margin of error against previous races. [[story:#33]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/33)
+The next goal, Posts and Shareable Web Page, addresses P2 and tackles two main issues. The first is that as runners make progress throughout the race and reach certain milestones, such as the next mile from the last, people are unable to know the status of the runner. Details such as messages and images from the runner would provide spectators with updates on the state of the runner and how the event is progressing, which adds to the level of engagement set by the application. The next problem this goal tackles would be displaying that information, which is covered through webpages. By generating pages for each runner during a race, spectators will be able to click on a simple link which will allow them to view all the details of the event including the posts, location, and route covered by the runner.
+
+Lastly, we have our third goal, which is Race Time Prediction. This particular goal addresses P3 and was created to allow runners and spectators to see how the runner is performing during a race by calculating when the runner would be expected to finish a race given the variability in pace between miles instead of a broad average pace calculation.
+
+### Goal 1: Live Runner Tracking
+
+[[epic:#4]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/4)
+
+**Objective 1.1: Track position during live event using phone, updating the position every 5 seconds.** [[story:#28]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/28)
+
+**Objective 1.2: Display position of runner and route every 5 seconds.** [[story:#29]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/29)
+
+### Goal 2: Posts and Shareable Web Page
+
+[[epic:#26]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/26)
+
+**Objective 2.1: Allow runners to share posts into public web pages which will contain images and text uploaded by the user at each mile with a limit of 1 photo and 100 characters of text.** [[story:#30]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/30)
+
+**Objective 2.2: Display each post within 10 seconds of user upload.** [[story:#31]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/31)
+
+### Goal 3: Race Time Prediction
+
+[[epic:#27]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/27)
+
+**Objective 3.1: Determine runner's pace using past and current runs. Pace is shown every 10 seconds.** [[story:#32]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/32)
+
+**Objective 3.2: Predict the finish time of a race within a 5 percent margin of error against previous races.** [[story:#33]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/33)
 
 ## 3. Proposed Approaches
 
