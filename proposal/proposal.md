@@ -130,38 +130,39 @@ Our Marathon Tracker project's goal is to address this difference by creating an
 
 ## 2. Goals and Objectives
 
-> Describe goals and objectives. Goals are general statements of what you are
-> trying to accomplish with the project or problems to solve. Objectives are
-> specific, measurable statements of what you want to complete to reach the
-> project goals. Most projects have 2-3 goals.
->
-> List the objectives for each goal. To write objectives, look at the goal
-> statement and list what you need to complete using action words like use
-> case names in order to meet the goal.
->
-> Note that the goals and objectives in a proposal will be an important
-> metric to evaluate whether or not you successfully finished your project
-> when you turn in your final project report.
+This project is to create an application which allows runners to track their locations live, be informed of predicted race times, and share posts for a live race. Next, we will allow spectators to view the race data through webpages created for each race. 
 
-Each **goal** is tracked as an **Epic** issue and each **objective** as a
-**User Story** issue in the team repository (see the setup guide's *Epics and user stories* section).
-**Every epic and user story in the repository is linked from this section** —
-CI gate G8 fails if one exists that this section does not link. That is what
-keeps the goals in this document and the work on the board from drifting
-apart.
+We plan on achieving this through our goals and objectives, which are the overarching main ideas of the application and the measurable end results that can be used to determine how close we were to delivering on our promises for this project. First, a goal is the overall idea we want this application to accomplish, an example being Live Runner Tracking. Next, we have objectives which serve as measurable and testable benchmarks that contribute to the goal we set. An example of this would be "Track position during live event using phone, updating the position every 5 seconds." If the previously mentioned objective is successfully tested, we can conclude that we have made progress in this project, and this method can be used to gauge how successful we will be in completing this project.
 
-Write each objective the way the guidance above asks — **an action word plus
-the measure that says it is done**, not a role-play sentence:
+The next thing to note is that each goal was created for solving a specific problem. Moreover, Live Runner Tracking was created to address P1, because live marathon races have different participants and span multiple miles. Knowing a runner's exact location would allow spectators invested in this runner's progress to become engaged in the race.
 
-- **Goal 1: Live Runner Tracking** [[epic:#4]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/4)
-  - Objective 1.1: Track position during live event using phone, updating the position every 5 seconds. [[story:#28]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/28)
-  - Objective 1.2: Display position of runner and route every 5 seconds. [[story:#29]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/29)
-- **Goal 2: Posts and Shareable Web Page** [[epic:#26]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/26)
-  - Objective 2.1: Allow runners to share posts into public web pages which will contain images and text uploaded by the user at each mile with a limit of 1 photo and 100 characters of text. [[story:#30]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/30)
-  - Objective 2.2: Display each post within 10 seconds of user upload. [[story:#31]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/31)
-- **Goal 3: Race Time Prediction** [[epic:#27]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/27)
-  - Objective 3.1: Determine runner's pace using past and current runs. Pace is shown every 10 seconds. [[story:#32]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/32)
-  - Objective 3.2: Predict the finish time of a race within a 5 percent margin of error against previous races. [[story:#33]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/33)
+The next goal, Posts and Shareable Web Page, addresses P2 and tackles two main issues. The first is that as runners make progress throughout the race and reach certain milestones, such as the next mile from the last, people are unable to know the status of the runner. Details such as messages and images from the runner would provide spectators with updates on the state of the runner and how the event is progressing, which adds to the level of engagement set by the application. The next problem this goal tackles would be displaying that information, which is covered through webpages. By generating pages for each runner during a race, spectators will be able to click on a simple link which will allow them to view all the details of the event including the posts, location, and route covered by the runner.
+
+Lastly, we have our third goal, which is Race Time Prediction. This particular goal addresses P3 and was created to allow runners and spectators to see how the runner is performing during a race by calculating when the runner would be expected to finish a race given the variability in pace between miles instead of a broad average pace calculation.
+
+### Goal 1: Live Runner Tracking
+This goal allows for runners in a marathon to have their current position tracked through the application. This goal directly solves the P1 problem statement, which involves the inability to know an individual's exact location in a race. More specifically, these races tend to have numerous participants, which makes it harder to find a specific runner of interest through the numbers alone. Similarly to the number of people being an issue, the number of miles plays a role in the difficulty of finding a runner, as the distance becomes a physical barrier to spectators.
+[[epic:#4]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/4)
+
+**Objective 1.1: Track position during live event using phone, updating the position every 5 seconds.** The application will use the runner's mobile device to accurately track the user's position. This data will be uploaded to a database, which will need to be updated every five seconds to store the runner's latest position. [[story:#28]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/28)
+
+**Objective 1.2: Display position of runner and route every 5 seconds.** The positional data saved into the database from Objective 1.1 will be displayed to reveal the current position and route taken by the runner throughout the event. This data will need to be updated within 5 seconds constantly in order to have the most up-to-date position and route. [[story:#29]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/29)
+
+### Goal 2: Posts and Shareable Web Page
+This goal tackles problem statement P2, which mentions how people who can't attend the event are left out from supporting their runner of interest. More specifically, modern running apps available in the market allow people to share their progress through web links but only provide information important to the runner. Through the implementation of posts and shareable webpages, supporters would be included in a more engaging medium, which allows the runner to communicate with others through posts while also showing their progress throughout the race.
+[[epic:#26]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/26)
+
+**Objective 2.1: Allow runners to share posts into public web pages which will contain images and text uploaded by the user at each mile with a limit of 1 photo and 100 characters of text.** Runners will be given the ability to upload posts for each mile. These posts serve as a form of one-way communication between the runner and spectators. These posts will contain an image and text with a maximum of 100 characters to make the messages brief for the runner's convenience. [[story:#30]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/30)
+
+**Objective 2.2: Display each post within 10 seconds of user upload.** The posts need to be visible to the spectators within 10 seconds in order to keep the viewers informed about the progression of the race within a reasonable amount of time. The 10 seconds is a manageable gap for the database to handle while still being short enough to inform the spectators after the post is submitted. [[story:#31]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/31)
+
+### Goal 3: Race Time Prediction
+This goal solves the P3 problem statement, which involves determining a runner's race time prediction and the different ways it can be done. Since the final prediction can often be done by using the average pace, it leaves out room for accuracy dependent on the changes from a mile-to-mile basis. Moreover, if a runner changes their speed across different points of the race, the average pace wouldn't give users the full picture of what's happening throughout the race. By using information from their past runs and current ones, the pace calculation would become better as more data is used to predict whether the user's estimated finish time is accurate by also comparing it with the previous races with a 5 percent margin of error.
+[[epic:#27]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/27)
+
+**Objective 3.1: Determine runner's pace using past and current runs. Pace is shown every 10 seconds.** The location of the runner will be used to calculate the pace the user is running at, which would help inform the runner about their performance. These calculations will be made as the race progresses, which requires the databases to be updated every 10 seconds as a means of having the most current pace presented to the user. [[story:#32]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/32)
+
+**Objective 3.2: Predict the finish time of a race within a 5 percent margin of error against previous races.** After the race prediction is made and the runner finishes, the predicted time and their true time will be compared to determine how accurate the prediction was. This comparison must fall within a 5 percent margin of error to determine the accuracy of that prediction. A calculation outside that margin would mean our methods of calculating the end prediction were too far off and would need improvement. [[story:#33]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/33)
 
 ## 3. Proposed Approaches
 
@@ -402,7 +403,7 @@ For the second test, we used Expo Go to create an actual running application on 
 
 Furthermore, the user's GPS coordinates are saved in 5-second intervals. In the event that the start button fails to work, nothing happens, so the tracking doesn't work. More specifically, if the user does not allow the app to have permission to use the GPS on their device, the tracking will not work and nothing will be written to the database. Next, the stop button reliably stops the active tracking of the user's location, stopping the saving of their exact coordinates.
 
-It's also worth noting that in the future we plan on adding a feature which allows for the constant use of GPS tracking regardless of the state of the device. Exiting the application will stop the tracking, meaning background services will need to be added in order to make this app more reliable, as runners shouldn't have to be constantly monitoring the app. [[story:#28]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/28) [[feature:#59]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/59) [[feature:#61]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/61) [[task:#64]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/64) [[task:#93]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/93)
+It's also worth noting that in the future we plan on adding a feature which allows for the constant use of GPS tracking regardless of the state of the device. Exiting the application will stop the tracking, meaning background services will need to be added in order to make this app more reliable, as runners shouldn't have to be constantly monitoring the app. [[feature:#59]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/59) [[feature:#61]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/61) [[task:#64]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/64) [[task:#93]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/93)
 
 For the spectator view, we plan to use React to create a webpage that retrieves the runner's location from Firestore. Mapbox will be used to display the runner's position on a map. The webpage will update the runner's position every five seconds, allowing spectators to follow their progress through a shared link without needing to install the mobile application.
 
