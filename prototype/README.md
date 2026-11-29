@@ -1,10 +1,10 @@
 # Marathon Tracker App — Prototype
 
-This folder contains the starter prototype for our CPSC 490 Marathon Tracker App.
+This folder holds the CPSC 490 Marathon Tracker prototype
 
-The mobile application uses **React Native with Expo**. Our planned technology stack also includes Firebase for backend services, Mapbox for maps, and Python for race-time prediction.
+The runner app is built with **React Native and Expo**, stores data in **Firebase Firestore**, and uses **Python** for pace and finish-time prediction. Mapbox is planned for the
+maps.
 
-This initial skeleton establishes the project structure. No marathon tracking features have been implemented yet.
 
 ## Requirements
 
@@ -39,6 +39,8 @@ Copy .env.example into a new .env file and enter the Firebase configuration valu
 ### 3. Run the smoke test
 
 Make sure the Firestore document prototype_status/connection exists with the Boolean field ok: true and that its security rules allow reading it.
+
+For smoke test to work you also need API_KEY and Project Key. Fill this out in .env
 
 From the prototype/ folder, run:
 
@@ -77,8 +79,33 @@ The starter project should be checked by confirming that Expo starts without err
 ```bash
 npm start
 ```
-
-Automated tests for the Marathon Tracker App have not been implemented yet.
+ 
+Run these from `prototype/`. CI runs the same tests on every pull request.
+ 
+JavaScript tests (Jest: `__tests__/App.test.js`, `__tests__/tracking.test.js`):
+ 
+```bash
+npm test
+```
+ 
+Python tests (`prediction/test_pace.py`):
+ 
+```bash
+python -m pip install pytest
+python -m pytest prediction
+```
+ 
+To see the pace calculation on sample GPS points:
+ 
+```bash
+python prediction/pace.py
+```
+ 
+Expected output:
+ 
+```
+Average pace: 10.01 minutes per mile
+```
 
 ## Environment variables
 
@@ -92,13 +119,13 @@ Fill in the required configuration values when Firebase and Mapbox are integrate
 
 ## Current status
 
-**Sprint 2 — Prototype Skeleton (Issue #49)**
-
-- React Native + Expo starter project
-- Dependency files included
-- Environment configuration template planned
-- Setup and run instructions documented
-- No application features implemented yet
+| Piece | File | What it does | Issue |
+|---|---|---|---|
+| Firebase client | `firebase/client.js` | Connects the app to Firestore using the values in `.env` | #61 |
+| GPS tracking | `runner-app/tracking.js` | Start/Stop button records the phone's position to the Firestore `locations` collection every 5 seconds | #59 |
+| Pace display | `App.js` | Shows a simulated runner pace on the main screen | #32 |
+| Pace calculation | `prediction/pace.py` | Computes average pace (minutes per mile) from GPS points | #67 |
+| Spectator view | `spectator-view/` | Placeholder only, not built yet | #69 
 
 ## Planned features
 
