@@ -485,39 +485,45 @@ G8 fails if such an issue exists that this section does not link.
 [[feature:#63]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/63) [[feature:#74]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/74) [[feature:#67]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/67) [[feature:#68]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/68) [[feature:#71]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/71)
 
 ## 5. Project Outcomes
+Our final project outcome when finished will be a working marathon tracking app with three main sections that connect to eachother. The first part is a React mobile app which runners and spectators can run from their phones. The mobile app should be able to allow runners to record their GPS position every five seconds, post a photo and a short message at each mile, and see their own pace. [[feature:#59]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/59) [[feature:#63]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/63) [[feature:#67]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/67)
 
-> Describe the outcomes or deliverables, e.g., final project report, user
-> manuals, source code, data or database files, etc.
->
-> Note: the deliverables always include the team GitHub repository, which
-> must already contain prototype v0 (a thin end-to-end proof-of-concept,
-> however small, running when this proposal is submitted). Briefly describe
-> what your v0 demonstrates and how to run it.
+The second part is a public spectator website, which can be accessed with a shared link. The website should allow friends and family are able to follow the runner's live position and route on a map, read the runner's posts within ten seconds of upload, and see an estimated finish time that updates as the race goes on. [[feature:#69]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/69) [[feature:#71]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/71) [[feature:#74]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/74) [[feature:#68]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/68)
 
-〈**One or two paragraphs** explaining the project outcome overall — what will
-exist when the project is finished, and what it will let someone do. Keep it
-prose, not a checklist; name the deliverables inside the paragraphs, and say
-briefly what prototype v0 demonstrates today and how to run it.〉
+Finally our third part is the Firebase backend that connects the two sections. We will store user data, race information, and messages between user on our firebase. We also have api keys that will work to connect the mobile app and website to the firebase backend. It will also implement different algorithms into the back end such as a Python prediction module that estimates finish time from the runner's pace and past runs. [[feature:#61]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/61) [[feature:#68]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/68)
+
+<!-- 
+we can break down more on how manuals, source code, data or database files, in future
+-->
+
+
+<!-- 
+Briefly describe
+> what your v0 demonstrates and how to run it. -->
+
+Our current v0 build of the runner app is still in the prototype phase, but it already has a few working features. The prototype is built with React Native and Expo, and it launches with Expo so it can be opened on a phone with Expo Go or in an Android or iOS emulator. It has a start and stop button that records the phone's GPS position and saves it to Firestore every five seconds, and it shows a simulated pace display. The Firebase connection is checked by a smoke test, and our Python prediction module can calculate pace from GPS points and predict a runner's finish time from their current and past pace, with tests for both. Our automated tests run in continuous integration on every pull request and every push to main. The spectator web page is not built yet and is the next part of the prototype. To run the prototype, clone the repository, run npm ci in the prototype/ folder, copy .env.example to .env and fill in the Firebase values, check the connection with node --env-file=.env firestore-smoke-test.mjs, run the tests with npm test and python -m pytest, and start the app with npm start. The full step by step instructions are in prototype/README.md in our team repository. [[task:#49]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/49) [[feature:#59]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/59) [[feature:#61]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/61) [[task:#62]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/62) [[task:#64]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/64) [[feature:#67]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/67) [[feature:#68]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/68) [[feature:#69]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/69) [[task:#90]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/90)
+
+The deliverables are the team GitHub repository with all of the source code and tests, the specification and design documents in docs/, user instructions for runners and spectators, this proposal, and the final project report.
+
+The full instructions for current prototype v0 is in prototype/README.md [task:#90].
+
 
 ## 6. Project Timeline
 
-> Identifies tasks (project objectives) to be performed, milestones to be
-> met, and the estimated number of hours for each task.
+For our time line, team leads were assigned based on what sections they worked on this semster. The task are also organized based on order it needs to be completed and task objective number. The tracking data has to exist before it can be displayed, the spectator page has to exist before posts can show up on it, and the prediction needs real pace data from completed runs.
 
-〈**This is the plan for CPSC 491 next semester — the implementation timeline,
-not this semester's proposal work.** Identify the tasks (your objectives from
-§2), the milestones, and the estimated hours for each, in the order they will
-be built. State the assumptions it rests on (sponsor availability, data
-access, hardware).〉
-
-| Task (objective) | Milestone | Owner | Est. hours | Spring phase |
+| Task (objective) | Milestone | Lead/Owner | Est. hours (team) | Sprint Weeks |
 |---|---|---|---|---|
-| 〈…〉 | 〈…〉 | 〈…〉 | 〈…〉 | 〈…〉 |
-| 〈…〉 | 〈…〉 | 〈…〉 | 〈…〉 | 〈…〉 |
+| Obj 1.1: Background GPS tracking every 5 sec | Tracking continues with phone locked | Marco Chavez | 40 | 1–2 |
+| Obj 1.2: Spectator map with position and route | Live test run followed on spectator page | Jaime Castillo | 45 | 1–2 |
+| Obj 2.1: Post upload with photo and 100 character limit | Runner posts saved with rules enforced | Cardin Phan | 40 | 3–4 |
+| Obj 2.2: Posts shown within 10 sec | Posts appear on spectator page within 10 s | Luis Contreras | 30 | 3–4 |
+| Obj 3.1: Pace from past and current runs every 10 sec | Pace shown live during a run | Roberto Covarrubias | 35 | 5–6 |
+| Obj 3.2: Finish time prediction within 5% | Accuracy report against past races | Any members | 50 | 5–6 |
+| End to end testing and fixes | All acceptance criteria pass together | All members | 40 | 7 |
+| Documentation, final report, and demo | Final report and demo | All members | 30 | 7–8 |
+| **Total** | | | **310** | |
 
-〈Do **not** put this fall's four proposal sprints here — those live on the
-project board and in `docs/sprint-reviews/`. This section answers "how does
-the system actually get built next semester?"〉
+The lead for each objective is the team member responsible for making sure it is finished and documented, not the only person working on it. Every member works during every sprint, and the hours listed are the total team hours for that objective.
 
 ## 7. AI Usage
 
