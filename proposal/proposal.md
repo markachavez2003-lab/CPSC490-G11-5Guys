@@ -189,6 +189,22 @@ While the proposed solutions help address the issues discussed, there are variou
 ## 4. Required Environment, Resources, and Planned Activities
 
 Specification Document: [Posts and Shareable Race Page](../docs/specs/posts-and-shareable-page.md)
+### Goal 2: Posts and Shareable Web Page Specification
+
+The posts and shareable webpage feature will allow runners to interact with spectators by uploading their own updates throughout their marathon participation.Each individual post will be associated with a specific race and current mile. This allows spectators to know when and where the update was made. Spectators will be able to view these posts through a public webpage without the need for an account or mobile application download. The current scope of the application does not include reposts, likes, direct messaging, or follower fees. These features may be considered in the future.
+[task:#73](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/73)
+
+The functional requirements establish how runners will be able to create posts and how spectators can view them. When creating a post runners will be limited to 100 characters of text and a maximum of one photo. If either of the limits are exceeded, the application must display and error message explaining why their submission was invalid. Valid posts will be stored under the corresponding race along with their appropriate mile marker, text, and photo. Firestore is planned to store the post information, while Firebase Cloud Storage will store the corresponding images. When spectators access the shared webpage, only posts that are associated with the selected race should be displayed. Newly uploaded posts must become visible to spectators within ten seconds of a successful upload.
+[story:#30](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/30)
+
+The nonfunctional requirements focus on the security and reliability of the posting feature. Runners must be authenticated before uploading posts to prevent unauthorized users from impersonating other runners. Spectators accessing the public webpage will only have permission to view posts and will not be able to modify or delete them. The system must also prevent runners from uploading posts to races that they did not participate in. Additionally, all submitted text must be submitted as plain text rather than executable code to prevent malicious scripts from running on the spectator webpage. The authentication system must ensure that passwords are never stored as readable text in the application database.
+[task:#73](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/73)
+
+To determine whether the posting feature meets its requirements, several tests will be conducted. The first test will verify that a valid post is saved with the correct race, identifier, mile marker, text, and an optional photo. Additional tests will attempt to submit posts containing more than 100 characters or more than one photo to ensure that invalid submissions are rejected. The spectator webpage will also be tested to confirm that users can access race updates without having to create an account. To evaluate objective 2.2, the time between a successful post upload and its appearance on the spectator webpage will be measured under normal network conditions. This process must take no longer than ten seconds. Security testing will verify that unauthorized users cannot modify posts and that submitted scripts are displayed as plain text rather than executable code.
+[story:#31](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/31) [feature:#74](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/74)
+
+Several considerations remain regarding the implementation of this feature. Once concern is how unstable internet connections during marathon events could affect the time required upload and display posts. Another consideration is how the application should handle unsuccessful image uploads without losing the runners text. The team will also need to determine whether the selected technologies are sufficient for integrating the mobile application with the spectator webpage.These questions will be addressed as development and testing continues.
+[task:#73](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/73)
 
 ### Data Model and Flow Diagrams
 
@@ -207,25 +223,31 @@ their respective application screens.
 These diagrams represent the proposed design and
 may be updated as development progresses.
 
-**Marathon Tracker Tech Stack**
+### Required Environment and Resources
 
 **Frontend: Mobile App/ Spectator webpage**
 
 
-The team is planning to use React Native and Expo to develop the runner mobile application. React Native allows the team to build an application for both Android and iOS using JavaScript instead of having to develop two separate applications. Expo provides built-in tools that make development easier and help with access to a phone's GPS capabilities. These technologies will allow the team to achieve its goal of tracking a runner's location during a marathon.
+Developing separate native applications for Android and iOS would require the team to maintain two separate codebases using different programming languages. By using React Native, the team can reduce development time and maintain a consistent application across both operating systems. Expo also provides the ability to test the application on physical devices through Expo Go without requiring a complete native build. Considering the limited development time available, these tools allow the team to dedicate more time to implementing and testing the application's main features.
+[task:#72](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/72)
 
-The team is planning to use Expo Location to access a user's GPS information from their mobile device. This will allow the application to collect location coordinates that would then be used to track the runner's distance and pace during a marathon. Expo Location also works with React Native and Expo, making it easier to integrate GPS tracking into the mobile application.
-
+An alternative approach would be to implement GPS tracking separately for each mobile operating system. However, this would increase the complexity of development and require additional testing. Expo Location provides an existing solution for requesting location permissions and collecting geographic coordinates. This supports Objective 1.1, which requires the runner's location to be updated every five seconds. The team must also consider the relationship between the frequency of location updates and battery consumption, since runners may use the application for several hours during a marathon.
 The team plans to use React Native Maps or Mapbox to display runners' live locations and routes during a marathon. This will allow spectators to view a runner's live location and follow their progress throughout the race. Both mapping tools work with React Native, making them possible options for map integration into the mobile application.
+[task:#72](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/72)
 
-The team plans to use Firebase to connect the runner mobile application to the backend. Firebase will allow the application to store information such as race details, runner posts, and GPS location data. The information will then be used to update the spectator webpage so that spectators can follow a runner's progress in real time throughout the marathon.
+The team plans to use Firebase to connect the runner mobile application to the backend. Firebase will allow the application to store information such as race details, runner posts, and GPS location data. The information will then be used to update the spectator webpage so that spectators can follow a runner's progress in real time throughout the marathon. An alternative to Firebase would be developing a custom backend with a separate server and database. However, this would require the team to spend additional time developing API's and managing server infrastructure. Firebase reduces this workload by providing database, authentication, and storage services within a single platform. Firestore's real-time synchronization capabilities also support the project's objectives of updating the runner's location every five seconds and displaying new posts within ten seconds. This allows the team to dedicate more time to developing and testing the application's main features. 
+[task:#72](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/72)
 
-The team plans to use React to develop the spectator webpage. This will allow spectators to view runners' locations and race updates. Firebase Hosting will be used to make the webpage accessible online through a shared link. These technologies will allow the team to create a webpage that connects with the Firebase backend and correctly displays race information to spectators.
+The decision to develop a spectator webpage instead of a separate mobile application was made to improve accessibility for spectators. Friends and family members may only need to follow a runner during a single marathon, making the requirement to download another application inconvenient. React provides a component-based structure that allows individual parts of the webpage to update when new information becomes available without requiring spectators to manually refresh the page. Firebase Hosting provides a way to deploy the webpage and make it accessible through a shared URL.
+[task:#72](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/72)
 
 **Backend: Firebase**
-The team plans to use Firebase Authentication to manage runner accounts and allow users to securely sign into their accounts. Firebase Authentication works with the other Firebase services selected for the project. This makes it easier to manage user accounts and race information.
+The team plans to use Firebase Authentication to manage runner accounts and allow users to securely sign into their accounts. Firebase Authentication works with the other Firebase services selected for the project. This makes it easier to manage user accounts and race information.Developing an entire custom authentication system would require the team to implement password management, account verification, and security measures completely independently. Using Firebase Authentication reduces this complexity by using this existing authentication service. In addition, it allows the team to associate each runner with a unique user identifier, which can be used to determine ownership of races and posts. This is imperative to completing Goal 2 because spectators should only have permission to view posts, while authenticated runners should be able to manage their personal race updates.
+[task:#72](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/72)
 
-The team plans to use Python to develop and test the race time prediction feature. Python will help the team develop an algorithm to calculate estimated finishing times based on a runner's pace and race progress. This feature is planned for a later stage of development.
+Python was implemented into the codebase for its readability and the availability of libraries for mathematical calculations and data analysis. Using Python allows the team to develop and test prediction algorithms independently of the mobile application. This makes it easier to find bugs and evaluate the accuracy of "finish time" prediction before integrating the feature into application. Python also provides a good baseline for implementing more advanced prediction models in the future.
+[task:#72](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/72)
+
 
 **Database**
 The team plans to use Firebase Firestore as the main database for the marathon tracking application. Firestore will store information such as runner data, race details, GPS locations, and posts. Since Firestore is related to Firebase it becomes easier to connect the database with the mobile application and spectator webpage.
@@ -233,7 +255,9 @@ The team plans to use Firebase Firestore as the main database for the marathon t
 The team plans to use Firebase Cloud Storage to store photos uploaded by runners during their marathons. This will allow runners to attach images to their race updates and make them available to spectators. Firebase Cloud Storage also works natively with other Firebase services used in the application.
 
 **Development**
-The team plans to use Visual Studio Code for writing and editing the application's code. GitHub will be used for version control and collaboration between team members. Android Studio will help the team test the mobile application using an Android emulator, while Google Colab will be used to develop and test Python code for race time predictions.
+Visual Studio Code was selected because it supports multiple programming languages and frameworks used throughout the project, allowing team members to collaborate within a shared development environment. GitHub allows team members to develop individual features through separate branches without interfering with each other's work. The use of pull requests and automated testing allows the team to easily identify potential issues before merging changes. Android Studio provides an emulator that allows developers to test the mobile application without needing a physical Android device. Google Colab allows the team to develop Python algorithms without having to install additional software.
+[task:#72](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/72)
+
 
 For the tech stack diagram, see [Tech Stack Diagram](../docs/design/techstack_diagram.png).
 Finishes [[task:#48]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/48)
