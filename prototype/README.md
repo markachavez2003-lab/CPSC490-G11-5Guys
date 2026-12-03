@@ -124,8 +124,15 @@ Fill in the required configuration values when Firebase and Mapbox are integrate
 | Firebase client | `firebase/client.js` | Connects the app to Firestore using the values in `.env` | #61 |
 | GPS tracking | `runner-app/tracking.js` | Start/Stop button records the phone's position to the Firestore `locations` collection every 5 seconds | #59 |
 | Pace display | `App.js` | Shows a simulated runner pace on the main screen | #32 |
+| Spectator view | `spectator-view/SpectatorView.js` | Shows a selected run's route and latest Firestore location on a map, refreshing every 5 seconds | #69 |
 | Pace calculation | `prediction/pace.py` | Computes average pace (minutes per mile) from GPS points | #67 |
-| Spectator view | `spectator-view/` | Placeholder only, not built yet | #69 
+
+To try the spectator view, start runner tracking and copy the displayed runner
+ID. Open **Spectator View**, enter that ID, and tap **Watch**. The screen reads
+only that run's documents from Firestore `locations`, plots its route and latest
+position, and reports Firestore errors or when no positions are available.
+The map uses `react-native-maps` (Google Maps on Android and Apple Maps on iOS);
+store release builds may need additional Google Maps configuration.
 
 ## Planned features
 
