@@ -138,4 +138,66 @@ store release builds may need additional Google Maps configuration.
 
 Future development will include runner tracking, race information, spectator features, and race-time prediction.
 
-These features are outside the scope of Issue #49.
+These features are outside the scope of Issue #49.## Historical Race Prediction Validation (#33)
+
+The finish-time prediction algorithm was evaluated using actual Boston Marathon results from 2013 and 2014.
+
+### Dataset
+
+Source: https://github.com/llimllib/bostonmarathon
+
+The 2013 results provide previous race pace information, while the 2014 results are used to evaluate prediction accuracy. Potential returning runners are matched using name, gender, and age progression.
+
+The evaluation compares predictions at the halfway point, 30 km, and 35 km checkpoints. The actual 2014 finish time is only used to calculate the prediction error, not to generate the prediction.
+
+### How to run
+
+From the repository root, download the historical race dataset if it has not already been downloaded:
+
+```bash
+git clone https://github.com/llimllib/bostonmarathon.git /tmp/bostonmarathon
+```
+
+Run the historical evaluation:
+
+```bash
+python3 prototype/prediction/evaluate_historical.py /tmp/bostonmarathon/results/2013/results.csv /tmp/bostonmarathon/results/2014/results.csv
+```
+
+### Results
+
+Current pace only:
+
+| Checkpoint | Runners | Average Error | Within 5% |
+|---|---:|---:|---:|
+| Halfway | 31,811 | 7.53% | 36.89% |
+| 30 km | 31,843 | 4.59% | 63.84% |
+| 35 km | 31,849 | 2.39% | 90.99% |
+
+Matched runners using current pace only:
+
+| Checkpoint | Runners | Average Error | Within 5% |
+|---|---:|---:|---:|
+| Halfway | 4,219 | 5.73% | 52.90% |
+| 30 km | 4,222 | 3.75% | 75.58% |
+| 35 km | 4,225 | 2.07% | 93.47% |
+
+Matched runners with historical pace:
+
+| Checkpoint | Runners | Average Error | Within 5% |
+|---|---:|---:|---:|
+| Halfway | 4,219 | 5.28% | 58.45% |
+| 30 km | 4,222 | 3.75% | 74.68% |
+| 35 km | 4,225 | 2.21% | 91.15% |
+
+### Findings and Limitations
+
+The results show that prediction accuracy improves at later race checkpoints. The average prediction error falls below 5% at the 30 km and 35 km checkpoints.
+
+Historical pace improves halfway predictions but does not consistently improve predictions at later checkpoints.
+
+Runner matching is approximate, and numeric bib filtering may not exclude every non-running category. The evaluation uses recorded checkpoint times rather than live GPS data. The number of valid records also varies between checkpoints.
+
+The 5% target is partially achieved, but further development is needed to consistently meet the target throughout a race.
+
+Future improvements include adjusting the weight of historical pace, testing additional marathon datasets, and integrating the prediction algorithm with live GPS data in the mobile application.
