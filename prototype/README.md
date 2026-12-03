@@ -1,8 +1,9 @@
-# Marathon Tracker App – Prototype
+# Marathon Tracker App — Prototype
 
 This folder holds the CPSC 490 Marathon Tracker prototype
 
-The runner app is built with **React Native and Expo**, stores data in **Firebase Firestore**, and uses **Python** for pace and finish-time prediction. Mapbox is planned for the maps.
+The runner app is built with **React Native and Expo**, stores data in **Firebase Firestore**, and uses **Python** for pace and finish-time prediction. Mapbox is planned for the
+maps.
 
 
 ## Requirements
@@ -15,7 +16,7 @@ The runner app is built with **React Native and Expo**, stores data in **Firebas
 
 From the repository root:
 
-```bashpython3
+```bash
 cd prototype
 npm ci
 ```
@@ -31,7 +32,6 @@ From the prototype/ folder:
 ```bash
 npm ci
 ```
-
 ### 2. Configure Firebase
 
 Copy .env.example into a new .env file and enter the Firebase configuration values provided by the team. Do not commit .env.
@@ -79,30 +79,30 @@ The starter project should be checked by confirming that Expo starts without err
 ```bash
 npm start
 ```
-
+ 
 Run these from `prototype/`. CI runs the same tests on every pull request.
-
+ 
 JavaScript tests (Jest: `__tests__/App.test.js`, `__tests__/tracking.test.js`):
-
+ 
 ```bash
 npm test
 ```
-
+ 
 Python tests (`prediction/test_pace.py`):
-
+ 
 ```bash
 python -m pip install pytest
 python -m pytest prediction
 ```
-
+ 
 To see the pace calculation on sample GPS points:
-
+ 
 ```bash
 python prediction/pace.py
 ```
-
+ 
 Expected output:
-
+ 
 ```
 Average pace: 10.01 minutes per mile
 ```
@@ -124,16 +124,21 @@ Fill in the required configuration values when Firebase and Mapbox are integrate
 | Firebase client | `firebase/client.js` | Connects the app to Firestore using the values in `.env` | #61 |
 | GPS tracking | `runner-app/tracking.js` | Start/Stop button records the phone's position to the Firestore `locations` collection every 5 seconds | #59 |
 | Pace display | `App.js` | Shows a simulated runner pace on the main screen | #32 |
+| Spectator view | `spectator-view/SpectatorView.js` | Shows a selected run's route and latest Firestore location on a map, refreshing every 5 seconds | #69 |
 | Pace calculation | `prediction/pace.py` | Computes average pace (minutes per mile) from GPS points | #67 |
-| Spectator view | `spectator-view/` | Placeholder only, not built yet | #69 |
+
+To try the spectator view, start runner tracking and copy the displayed runner
+ID. Open **Spectator View**, enter that ID, and tap **Watch**. The screen reads
+only that run's documents from Firestore `locations`, plots its route and latest
+position, and reports Firestore errors or when no positions are available.
+The map uses `react-native-maps` (Google Maps on Android and Apple Maps on iOS);
+store release builds may need additional Google Maps configuration.
 
 ## Planned features
 
 Future development will include runner tracking, race information, spectator features, and race-time prediction.
 
-These features are outside the scope of Issue #49.
-
-## Historical Race Prediction Validation (#33)
+These features are outside the scope of Issue #49.## Historical Race Prediction Validation (#33)
 
 The finish-time prediction algorithm was evaluated using actual Boston Marathon results from 2013 and 2014.
 
