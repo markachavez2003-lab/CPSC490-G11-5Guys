@@ -2,10 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { Button, StyleSheet, Text, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { createTracker } from './runner-app/tracking';
+import SpectatorView from './spectator-view/SpectatorView';
 
 export default function App() {
   const [pace, setPace] = useState(10);
   const [updates, setUpdates] = useState(0);
+  const [screen, setScreen] = useState('runner');
+  const [runId, setRunId] = useState('');
 
   // Live GPS tracking (#59): one tracker per run, started and stopped by the button.
   const trackerRef = useRef(null);
@@ -15,7 +18,9 @@ export default function App() {
 
   async function handleTrackingPress() {
     if (trackerRef.current === null) {
-      trackerRef.current = createTracker(`run-${Date.now()}`);
+      const newRunId = `run-${Date.now()}`;
+      trackerRef.current = createTracker(newRunId);
+      setRunId(newRunId);
     }
     setBusy(true);
     setError('');
@@ -46,6 +51,18 @@ export default function App() {
     // Stop the timer when the screen closes.
     return () => clearInterval(timer);
   }, []);
+
+  if (screen === 'spectator') {
+    return (
+      <View style={styles.spectatorContainer}>
+        <SpectatorView
+          initialRunId={runId}
+          onBack={() => setScreen('runner')}
+        />
+        <StatusBar style="auto" />
+      </View>
+    );
+  }
 
   return (
     <View style={styles.container}>
@@ -78,7 +95,15 @@ export default function App() {
           onPress={handleTrackingPress}
           disabled={busy}
         />
+        {runId !== '' && <Text style={styles.info}>Runner ID: {runId}</Text>}
         {error !== '' && <Text style={styles.error}>{error}</Text>}
+      </View>
+
+      <View style={styles.spectatorSection}>
+        <Button
+          title="Open Spectator View"
+          onPress={() => setScreen('spectator')}
+        />
       </View>
 
       <StatusBar style="auto" />
@@ -87,6 +112,10 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
+  spectatorContainer: {
+    flex: 1,
+    backgroundColor: '#f5f7fa',
+  },
   container: {
     flex: 1,
     backgroundColor: '#f5f7fa',
@@ -120,6 +149,9 @@ const styles = StyleSheet.create({
   trackingSection: {
     alignItems: 'center',
     marginTop: 40,
+  },
+  spectatorSection: {
+    marginTop: 24,
   },
   error: {
     fontSize: 14,
