@@ -1,0 +1,31 @@
+{
+  "name": "marathon-tracker-prototype",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "test": "jest --ci --runInBand"
+  },
+  "jest": {
+    "preset": "jest-expo"
+  },
+  "dependencies": {
+    "expo": "~58.0.21",
+    "expo-location": "~58.0.21",
+    "expo-status-bar": "~58.0.4",
+    "firebase": "^9.14.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.0",
+    "react-native-maps": "1.29.11",
+    "react-native-web": "^0.21.4"
+  },
+  "devDependencies": {
+    "jest": "^30.0.0",
+    "jest-expo": "~58.0.0"
+  },
+  "private": true
+}
