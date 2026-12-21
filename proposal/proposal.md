@@ -224,20 +224,28 @@ We limited each post to one photo and 100 characters of text. One photo is enoug
 
 ### Data Model and Flow Diagrams
 
+The Marathon Tracker app has a few key details in terms of the data being stored and how that information will be handled in the system. In terms of the details being saved, we plan to keep track of the runner, runs, location, and posts that they make. Each of these specific details requires us to use different data points to measure it, which leads us to the use of Firebase, which allows us to design a backend database that makes those key details measurable. More specifically, we can use the latitude and longitude as data points that make up a precise location, which could be used as a primary means of determining the runner's location. Next, we use run_id as another data point, which allows spectators to find a specific run. Since that ID will be generated upon the start of the race, outside spectators can use this value to view the run. Next, we will use Post and break it down into text, ID, and image URL to make up the individual posts made by the runner during a run. With this design, we will be able to make sure the core of the app is built to handle tracking, multiple events, and spectator viewership.
+
 The proposed Marathon Tracker App design is documented
-in [Data Model and Flow Design](../docs/design/data-model.md).
+in [Data Model and Flow Design](../docs/design/data-model.md). Within this document are diagram figures, which allow the app design to be viewed visually, showing how the data points are interconnected and used to make the app functional.
 
-Figure 1 shows how GPS data moves from the runner
-application through Firebase to the spectator webpage.
+First, we will go over Figure 1, which shows how GPS data moves from the runner
+application through Firebase to the spectator webpage. Moreover, the diagram contains boxes pointing in the direction in which data is passed along through our backend. Here we can see how the Runner App itself is the starting point, where data is collected at the source. After data is collected in the app, the data is moved to Firebase, which is a Google cloud service, allowing us to then use Cloud Firestore as a means of saving that data in a functional database. After the information is saved in the database, that data is relayed to spectators using a webpage, which will display information about the runner's progress for that race. [[task:#47]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/47) [[feature:#59]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/59) [[feature:#69]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/69)
 
-Figure 2 shows the relationships between runners,
-runs, GPS locations, and posts.
+Figure 2 shows the relationships between runners, runs, GPS locations, and posts. More specifically, we created an Entity Relationship (ER) diagram, which functions as follows. First, we have different tables, which contain information on the entity, type, fields, and key. Each table represents a single entity, which has a row for each data point. These tables show how the entities are broken down into the respective parts that make them up. The RUNNER entity, for example, contains fields such as runner_id, name, and email. On the other hand, we can also see the types for those fields, all being strings, which determine what kind of data we are trying to store, being text in this case. Here we can see how, in order to create a single runner, the important data points we chose to differentiate between them consist of a runner ID, their name, and their email. Next, the Key column for this entity contains runner_id as the primary key (PK), which means, in terms of a database structure, the runner ID serves as a unique value in order to differentiate between different users in this table. [[task:#47]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/47)
+
+The next entity would be RUN, which is shown to have a connection to the previous entity, RUNNER, with a line showing how they relate to one another. RUN consists of the following fields: runner_id, run_id, start_time, end_time, and distance. Similar to the RUNNER table, we can see the types for each field; however, different types are included, such as float and datetime. Here, these data points are combined to form a single run, which helps to determine when it started and ended, how far the run lasted, and by whom. Moreover, the Key column contains run_id as the PK, with runner_id pointing back to the runner as a foreign key. [[task:#47]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/47)
+
+The next entity would be LOCATION, which visually branches off from the RUN entity in parallel to the POST entity. Here we can see that LOCATION contains the following fields: string location_id PK, string run_id FK, float latitude, float longitude, and datetime recorded_at. These fields combine to allow the application to collect the necessary details for the user's location, which would be used to track the user and display that information to spectators. [[task:#47]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/47) [[feature:#59]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/59)
+
+Lastly, the POST entity contains the following fields: string post_id PK, string run_id FK, string text, string image_url, and datetime created_at. Here, these fields combine in order to store the parts of a post that would be created by the user and displayed to the viewers. Information such as the image and text are the most important data points that make up the POST entity. On the other hand, fields such as post_id and run_id help with the way we organize these posts in relation to the runner and their runs. [[task:#47]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/47) [[feature:#63]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/63)
+
+The relationship between these entities is determined by the lines, symbols, and labels for each connection. Here we can see that the RUNNER has the || symbol, meaning exactly one. Furthermore, the label "completes" is written on the connection between RUNNER and RUN, which would mean that the RUNNER can complete multiple RUNs. Next, we can see a similar structure for the LOCATION entity connected with the RUN entity. Here the diagram shows how each LOCATION relates to only one run. On the other hand, the POST connected to the RUN entity contains a connection to one run. This diagram is essentially saying that each runner can have multiple runs, and from those runs, we are able to have multiple locations and posts per run. [[task:#47]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/47)
 
 Figure 3 shows how runners and spectators navigate
-their respective application screens.
+their respective application screens. Moreover, we can see how there are two separate diagrams side by side. Starting from the left-hand side, we can see that the runner opens the app; from there, they would have to log in to access the home screen. Next, the user would have to start the run, which leads to the live tracking screen. Next is a circular path regarding posts, where they are first created and then submitted. On the right-hand side, we can see the diagram that depicts the spectator side of the equation. First, the spectator opens a link, which then leads to a spectator webpage. From here, we reach a junction that shows how the viewer can view the runner or the posts, as those boxes branch off from the spectator webpage. This means that from that webpage, the viewer would have access to the relevant information from one place. [[task:#47]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/47)
 
-These diagrams represent the proposed design and
-may be updated as development progresses.
+When it comes to the design decisions we made, we came up with a few possibilities. The first was where data would be sent from the phone. The phone writes to Firestore using addDoc. This design choice was built instead of validating updates using a position service, as in the original plan, in order to test the functionality of the project. Next, we chose to have a new document over an overwrite every 5 seconds, using addDoc to preserve data. Next, we decided how data is grouped, as all samples go in one collection under locations, with the use of the run_id to filter between different runs. This was chosen over a sub-collection per run in order to follow our orignal ER diagram menitoned above. [[feature:#59]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/59) [[feature:#69]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/69)
 
 ### Required Environment and Resources
 
@@ -278,13 +286,7 @@ Visual Studio Code was selected because it supports multiple programming languag
 For the tech stack diagram, see [Tech Stack Diagram](../docs/design/techstack_diagram.png).
 Finishes [[task:#48]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/48)
 
-**Diagrams belong in this section.** Include at minimum a high-level
-architecture diagram and a system (context) diagram; add the ER/EER model and
-a data-flow diagram where they help the reader understand what you are
-building and what it depends on. Draw them with any graphical tool
-(Lucidchart, draw.io, Miro, Mermaid, ERDPlus, Figma), keep the authoritative
-copies in `docs/design/` with both editable source and exported image, and
-reference them here.
+![Tech stack diagram for the Marathon Tracker App.](../docs/design/techstack_diagram.png)
 
 ### Goal 1 specification summary
 
