@@ -203,6 +203,7 @@ While the proposed solutions help address the issues discussed, there are variou
 ## 4. Required Environment, Resources, and Planned Activities
 
 Specification Document: [Posts and Shareable Race Page](../docs/specs/posts-and-shareable-page.md)
+
 ### Goal 2: Posts and Shareable Web Page Specification
 
 The posts and shareable webpage feature will allow runners to interact with spectators by uploading their own updates throughout their marathon participation.Each individual post will be associated with a specific race and current mile. This allows spectators to know when and where the update was made. Spectators will be able to view these posts through a public webpage without the need for an account or mobile application download. The current scope of the application does not include reposts, likes, direct messaging, or follower fees. These features may be considered in the future.
@@ -232,7 +233,7 @@ in [Data Model and Flow Design](../docs/design/data-model.md). Within this docum
 First, we will go over Figure 1, which shows how GPS data moves from the runner
 application through Firebase to the spectator webpage. Moreover, the diagram contains boxes pointing in the direction in which data is passed along through our backend. Here we can see how the Runner App itself is the starting point, where data is collected at the source. After data is collected in the app, the data is moved to Firebase, which is a Google cloud service, allowing us to then use Cloud Firestore as a means of saving that data in a functional database. After the information is saved in the database, that data is relayed to spectators using a webpage, which will display information about the runner's progress for that race. [[task:#47]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/47) [[feature:#59]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/59) [[feature:#69]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/69)
 
-![Data flow diagram for the Marathon Tracker App.](../docs/design/data-flow.png)
+![Data flow diagram for the Marathon Tracker App.](../docs/design/data-flow.png){width=2.5in}
 
 Figure 2 shows the relationships between runners, runs, GPS locations, and posts. More specifically, we created an Entity Relationship (ER) diagram, which functions as follows. First, we have different tables, which contain information on the entity, type, fields, and key. Each table represents a single entity, which has a row for each data point. These tables show how the entities are broken down into the respective parts that make them up. The RUNNER entity, for example, contains fields such as runner_id, name, and email. On the other hand, we can also see the types for those fields, all being strings, which determine what kind of data we are trying to store, being text in this case. Here we can see how, in order to create a single runner, the important data points we chose to differentiate between them consist of a runner ID, their name, and their email. Next, the Key column for this entity contains runner_id as the primary key (PK), which means, in terms of a database structure, the runner ID serves as a unique value in order to differentiate between different users in this table. [[task:#47]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/47)
 
