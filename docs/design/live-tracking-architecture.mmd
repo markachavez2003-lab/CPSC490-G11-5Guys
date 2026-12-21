@@ -1,0 +1,12 @@
+flowchart TB
+  gps[Device GPS / location service]
+  subgraph system["Live runner tracking system"]
+    runnerApp[Runner mobile app]
+    positionService[Position service]
+    positionStore[(Position and route store)]
+    spectatorApp[Spectator client]
+  end
+  gps --> runnerApp
+  runnerApp -->|position update every 5 seconds| positionService
+  positionService --> positionStore
+  positionService -->|live position and route| spectatorApp

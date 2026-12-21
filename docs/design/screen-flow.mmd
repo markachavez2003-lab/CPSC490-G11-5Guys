@@ -1,0 +1,23 @@
+flowchart TD
+    A["Runner Opens App"]
+    B["Login / Home Screen"]
+    C["Start Run"]
+    D["Live Tracking Screen"]
+    E["Create Post Screen"]
+    F["Submit Post"]
+
+    G["Spectator Opens Shared Link"]
+    H["Spectator Webpage"]
+    I["View Runner Location"]
+    J["View Runner Posts"]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> D
+
+    G --> H
+    H --> I
+    H --> J

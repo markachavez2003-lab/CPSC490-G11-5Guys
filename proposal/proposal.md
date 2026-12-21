@@ -3,7 +3,7 @@
 **Department of Computer Science**
 **CPSC 490 Undergraduate Seminar in Computer Science — Proposal for Capstone Project**
 
-**Group 11 — 5 Guys **  Sponsor: independent
+**Group 11 — 5 Guys ** · Sponsor: independent
 Authors: Chavez, Marco (markachavez2003) ,Covarrubias, Roberto (robertocovarrubias24), Castillo, Jaime (basikgoalz), Phan, Cardin (card1n) , Contreras, Luis (lcontreras18)
 Date: 2026-09-30
 Repository: https://github.com/markachavez2003-lab/CPSC490-G11-5Guys
@@ -232,7 +232,11 @@ in [Data Model and Flow Design](../docs/design/data-model.md). Within this docum
 First, we will go over Figure 1, which shows how GPS data moves from the runner
 application through Firebase to the spectator webpage. Moreover, the diagram contains boxes pointing in the direction in which data is passed along through our backend. Here we can see how the Runner App itself is the starting point, where data is collected at the source. After data is collected in the app, the data is moved to Firebase, which is a Google cloud service, allowing us to then use Cloud Firestore as a means of saving that data in a functional database. After the information is saved in the database, that data is relayed to spectators using a webpage, which will display information about the runner's progress for that race. [[task:#47]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/47) [[feature:#59]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/59) [[feature:#69]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/69)
 
+![Data flow diagram for the Marathon Tracker App.](../docs/design/data-flow.png)
+
 Figure 2 shows the relationships between runners, runs, GPS locations, and posts. More specifically, we created an Entity Relationship (ER) diagram, which functions as follows. First, we have different tables, which contain information on the entity, type, fields, and key. Each table represents a single entity, which has a row for each data point. These tables show how the entities are broken down into the respective parts that make them up. The RUNNER entity, for example, contains fields such as runner_id, name, and email. On the other hand, we can also see the types for those fields, all being strings, which determine what kind of data we are trying to store, being text in this case. Here we can see how, in order to create a single runner, the important data points we chose to differentiate between them consist of a runner ID, their name, and their email. Next, the Key column for this entity contains runner_id as the primary key (PK), which means, in terms of a database structure, the runner ID serves as a unique value in order to differentiate between different users in this table. [[task:#47]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/47)
+
+![Entity Relationship (ER) diagram for the Marathon Tracker App.](../docs/design/er-diagram.png)
 
 The next entity would be RUN, which is shown to have a connection to the previous entity, RUNNER, with a line showing how they relate to one another. RUN consists of the following fields: runner_id, run_id, start_time, end_time, and distance. Similar to the RUNNER table, we can see the types for each field; however, different types are included, such as float and datetime. Here, these data points are combined to form a single run, which helps to determine when it started and ended, how far the run lasted, and by whom. Moreover, the Key column contains run_id as the PK, with runner_id pointing back to the runner as a foreign key. [[task:#47]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/47)
 
@@ -244,6 +248,8 @@ The relationship between these entities is determined by the lines, symbols, and
 
 Figure 3 shows how runners and spectators navigate
 their respective application screens. Moreover, we can see how there are two separate diagrams side by side. Starting from the left-hand side, we can see that the runner opens the app; from there, they would have to log in to access the home screen. Next, the user would have to start the run, which leads to the live tracking screen. Next is a circular path regarding posts, where they are first created and then submitted. On the right-hand side, we can see the diagram that depicts the spectator side of the equation. First, the spectator opens a link, which then leads to a spectator webpage. From here, we reach a junction that shows how the viewer can view the runner or the posts, as those boxes branch off from the spectator webpage. This means that from that webpage, the viewer would have access to the relevant information from one place. [[task:#47]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/47)
+
+![Screen flow diagram for the runner app and the spectator page.](../docs/design/screen-flow.png)
 
 When it comes to the design decisions we made, we came up with a few possibilities. The first was where data would be sent from the phone. The phone writes to Firestore using addDoc. This design choice was built instead of validating updates using a position service, as in the original plan, in order to test the functionality of the project. Next, we chose to have a new document over an overwrite every 5 seconds, using addDoc to preserve data. Next, we decided how data is grouped, as all samples go in one collection under locations, with the use of the run_id to filter between different runs. This was chosen over a sub-collection per run in order to follow our orignal ER diagram menitoned above. [[feature:#59]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/59) [[feature:#69]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/69)
 
@@ -500,20 +506,7 @@ Figure 1 shows the major system components, Figure 2 shows the application
 boundary and external actors, and the live update path for both the current
 position and route is detailed in Figure 3.
 
-```mermaid
-flowchart TB
-  gps[Device GPS / location service]
-  subgraph system["Live runner tracking system"]
-    runnerApp[Runner mobile app]
-    positionService[Position service]
-    positionStore[(Position and route store)]
-    spectatorApp[Spectator client]
-  end
-  gps --> runnerApp
-  runnerApp -->|position update every 5 seconds| positionService
-  positionService --> positionStore
-  positionService -->|live position and route| spectatorApp
-```
+![](../docs/design/live-tracking-architecture.png)
 
 *Figure 1 — High-level architecture for live runner tracking. The runner app
 collects GPS samples, the position service processes them, and the position
@@ -674,15 +667,6 @@ iOS before claiming full portability.
 
 ### Specification and design documents
 
-**Every specification and design document the team writes is listed here**
-with the objective it serves. This section is the index of the project's
-technical detail: §3 holds the argument, §4 holds the documents that make it
-buildable. CI gate G9 fails if a documecode proposal/proposal.mdnt exists in `docs/specs/` or
-`docs/design/` that this section does not link.
-
-| Document | Kind | Covers | Issues |
-|---|---|---|---|
-| 〈docs/specs/account-management.md〉 | specification | 〈account management requirements〉 | 〈#n, #n〉 |
 | [`docs/design/architecture.md`](../docs/design/architecture.md) | design | system architecture, context, and live position update sequence | #46, parent #29 |
 | [Data Model and Flow Design](../docs/design/data-model.md) | design | GPS data flow, runner data model, and screen navigation | [[task:#47]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/47) |
 | [Live Runner Tracking](../docs/specs/live-runner-tracking.md) | specification | Requirements for tracking runner| [[task:#43]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/43) |
@@ -701,13 +685,7 @@ The acceptance criteria of the race-time prediction feature will determine wheth
 
 The race-time prediction feature has several outstanding questions regarding its development and implementation. One of the main questions is where the team will obtain historical running data to test the prediction model. How many previous runs will be required to produce a sufficiently accurate prediction, and will using data from several previous runs improve prediction accuracy? Another question is how the application will behave when a user does not have historical running data and how accurate the prediction might be when relying solely on data from their current run. Additionally, how will the prediction model respond if the application temporarily stops receiving GPS location data during a marathon? Finally, we must determine how the Python-based prediction model will be integrated into the mobile application. Addressing these questions will help guide the remaining development and testing of the race-time prediction feature. The full requirements and acceptance criteria can be found in the [Race Time Prediction Specification](../docs/specs/race-time-prediction.md). [task:#45](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/45) [task:#66](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/66)
 
-
-〈The scaffold ships `docs/specs/example-spec.md` and
-`docs/design/example-design.md` as worked examples — read them, then delete
-them once you have your own, and list yours here.〉
-
-
-## Prototype Implementation — Firebase, GPS Tracking, and Spectator View
+### Prototype Implementation — Firebase, GPS Tracking, and Spectator View
 
 **Firebase set-up / testing**
 We will create the firebase enviorment through firebase console.
@@ -838,11 +816,6 @@ By Sprint 2, a basic framework for the Marathon Tracker App prototype was create
 Once the prototype skeleton was built, automated testing was added to help ensure that new additions would not interfere with existing functionality. By the third sprint, the placeholder testing command had been replaced with Jest so that running the npm test command executed actual tests rather than simply returning a successful result. Jest was configured in the package.json file, and a directory named __tests__/ was created for the JavaScript test files. An initial test was created for a simple average pace calculation using a sample distance and elapsed time. Additional tests were later added for simulated pace updates and runner tracking. Tests for runner tracking use simulated GPS locations and Firebase operations so that testing can be performed without requiring an actual mobile device or an active Firebase connection. These tests cover several acceptance criteria, including starting and stopping runner tracking, handling denied location permissions, and recording the runner's location at five-second intervals. The project also uses continuous integration to automatically run tests and check repository requirements when a pull request is submitted. The workflow is defined in the .github/workflows/ci.yml file and contains three main jobs: Repository Harness, Prototype Build and Tests, and PR Discipline. The prototype testing job installs the required dependencies and executes the JavaScript tests through the npm test command. The workflow also supports Python testing by detecting the Python dependency file, installing the required testing tools, and executing tests through pytest. This allows the pace calculation and finish-time prediction modules to be tested alongside the JavaScript components. The Python tests cover situations such as insufficient GPS points, invalid timestamps, missing pace information, and incorrect race distances. The finish-time prediction tests were developed separately as part of Issue #68. The PR Discipline job ensures that a pull request references its associated issue, includes an AI usage disclosure, and provides information about how the submitted changes were verified. With automated testing in place, developers can identify potential issues before changes are merged into the main branch and have a consistent method of verifying changes regardless of their individual development environments. As new features are introduced, additional tests can be created to verify their corresponding acceptance criteria and reduce the possibility of breaking existing functionality. Although automated testing helps verify individual features, additional testing on physical devices and with actual marathon data will still be necessary to evaluate the application's overall performance and behavior under real-world conditions. [task:#64](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/64)
 
 ### Planned activities — the work items
-
-The goals and objectives live in §2 as epics and user stories. **This section
-links every *other* work item: features, enhancements, bugs, tasks, and
-sub-tasks** — the concrete activities that deliver those objectives. CI gate
-G8 fails if such an issue exists that this section does not link.
 
 **Specifications.** We will define the live runner tracking, posts, sharable web page link, and the race prediction. This will be done in sprint 2. This design will deliver testable requirements for the tools used to link these goals together. [[task:#43]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/43) [[task:#44]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/44) [[task:#45]](https://github.com/markachavez2003-lab/CPSC490-G11-5Guys/issues/45)
 
